@@ -84,12 +84,12 @@ def to_bytes(s, encoding=None, errors='strict'):
     if is_unicode(s):
         return s.encode(encoding, errors)
     elif is_strlike(s):
-        return s
-    else:
         if six.PY2:
             return str(s)
         else:
             return str(s).encode(encoding, errors)
+    else:
+        return s
 
 
 def edge_just(left, right, width, fillchar=' '):
