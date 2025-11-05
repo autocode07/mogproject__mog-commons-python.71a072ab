@@ -80,12 +80,21 @@ def to_str(s, encoding=None, errors='strict'):
 def to_bytes(s, encoding=None, errors='strict'):
     """Convert string to bytes."""
     encoding = encoding or 'utf-8'
-
-    if is_unicode(s):
+    
+    if isinstance(s, bytes):
+        return s
+    elif is_unicode(s):
         return s.encode(encoding, errors)
     elif is_strlike(s):
-        return s
+        # In Python 2, str is already bytes
+        if six.PY2:
+            return s
+        else:
+            # In Python 3, this shouldn't happen since str is unicode
+            # but handle it just in case
+            return s.encode(encoding, errors)
     else:
+        # Convert other types to string first, then encode
         if six.PY2:
             return str(s)
         else:
