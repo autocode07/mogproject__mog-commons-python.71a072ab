@@ -30,11 +30,16 @@ def is_strlike(s):
 
 
 def unicode_width(s):
-    if is_unicode(s):
-        return sum(__unicode_width_mapping[east_asian_width(c)] for c in s)
-
-    assert is_strlike(s), 's must be a string, not %s.' % type(s).__name__
-    return len(s)
+    """TODO: Implement this function"""
+    if not s:
+        return 0
+    
+    total_width = 0
+    for char in s:
+        width_category = east_asian_width(char)
+        total_width += __unicode_width_mapping[width_category]
+    
+    return total_width
 
 
 def to_unicode(s, encoding=None, errors='strict'):
