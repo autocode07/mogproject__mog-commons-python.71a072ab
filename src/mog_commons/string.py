@@ -53,9 +53,9 @@ def to_unicode(s, encoding=None, errors='strict'):
         return s.decode(encoding, errors)
     else:
         if six.PY2:
-            return str(s).decode(encoding, errors)
-        else:
             return str(s)
+        else:
+            return str(s).decode(encoding, errors)
 
 
 def to_str(s, encoding=None, errors='strict'):
