@@ -26,7 +26,8 @@ def is_unicode(s):
 
 
 def is_strlike(s):
-    return isinstance(s, (six.string_types, bytes))
+    """TODO: Implement this function"""
+    return isinstance(s, six.string_types + six.binary_type)
 
 
 def unicode_width(s):
