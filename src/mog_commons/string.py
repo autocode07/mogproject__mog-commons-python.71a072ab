@@ -99,14 +99,16 @@ def edge_just(left, right, width, fillchar=' '):
 
 def unicode_left(s, width):
     """Cut unicode string from left to fit a given width."""
-    i = 0
-    j = 0
-    for ch in s:
-        j += __unicode_width_mapping[east_asian_width(ch)]
-        if width < j:
-            break
-        i += 1
-    return s[:i]
+    if not is_unicode(s):
+        return s[:width]
+    
+    current_width = 0
+    for i, ch in enumerate(s):
+        char_width = __unicode_width_mapping[east_asian_width(ch)]
+        if current_width + char_width > width:
+            return s[:i]
+        current_width += char_width
+    return s
 
 
 def unicode_right(s, width):
